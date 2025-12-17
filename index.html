@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soft Peaks</title>
+    
+    <!-- Favicon (Updated with Black Outline) -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><g stroke=%22%231A1A1A%22 stroke-width=%223%22 stroke-linejoin=%22round%22><path d=%22M10 80 L 90 80 L 90 90 C 90 92 88 93 85 93 L 15 93 C 12 93 10 92 10 90 Z%22 fill=%22%23D6C098%22/><path d=%22M10 80 L 90 80 L 90 35 L 10 55 Z%22 fill=%22%23F3EAC0%22/><circle cx=%2265%22 cy=%2235%22 r=%2212%22 fill=%22%23FF6B6B%22/><path d=%22M58 28 L 60 18 L 68 28 Z%22 fill=%22%23C4D7B2%22/></g></svg>">
+
+    <!-- Google Fonts: Syne (Gen Z Headings) & DM Sans (Clean Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Custom Config for Aesthetics -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'cream': '#FDFBF7',
+                        'butter': '#F3EAC0',
+                        'butter-dark': '#EAD890',
+                        'crust': '#D6C098', 
+                        'matcha': '#C4D7B2',
+                        'berry': '#FFB7B2',
+                        'charcoal': '#1A1A1A',
+                        'accent': '#FF6B6B'
+                    },
+                    fontFamily: {
+                        'display': ['Syne', 'sans-serif'],
+                        'body': ['DM Sans', 'sans-serif'],
+                    },
+                    animation: {
+                        'spin-slow': 'spin 12s linear infinite',
+                        'marquee': 'marquee 25s linear infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        marquee: {
+                            '0%': { transform: 'translateX(0%)' },
+                            '100%': { transform: 'translateX(-100%)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FDFBF7;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #EAD890;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #1A1A1A;
+        }
+        
+        /* Hide number input arrows */
+        input[type=number]::-webkit-inner-spin-button, 
+        input[type=number]::-webkit-outer-spin-button { 
+            -webkit-appearance: none; 
+            margin: 0; 
+        }
+    </style>
+</head>
+<body class="bg-cream text-charcoal font-body antialiased selection:bg-butter-dark selection:text-charcoal overflow-x-hidden">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 transition-all duration-300 backdrop-blur-md bg-cream/90 border-b border-charcoal/5 px-6 py-4 flex justify-between items-center shadow-sm">
+        <a href="#" class="font-display font-bold text-2xl tracking-tight z-50 flex items-center gap-2 group">
+            <!-- Custom SVG Icon: Outline Style -->
+            <svg class="w-10 h-10 transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <g stroke="#1A1A1A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                    <!-- Crust Layer (Bottom) -->
+                    <path d="M10 80 L 90 80 L 90 90 C 90 93 88 94 85 93 L 15 93 C 12 93 10 92 10 90 Z" fill="#D6C098" />
+                    <!-- Cheese Body (Wedge) -->
+                    <path d="M10 80 L 90 80 L 90 35 L 10 55 Z" fill="#F3EAC0" />
+                    <!-- Highlight/Glaze on top edge (No Stroke for glaze to keep it subtle, or just fill) -->
+                    <path d="M10 55 L 90 35 L 90 42 L 10 62 Z" fill="#FFF8E7" opacity="0.5" stroke="none" />
+                    <!-- Strawberry Topping -->
+                    <circle cx="65" cy="35" r="12" fill="#FF6B6B" />
+                    <!-- Leaf -->
+                    <path d="M58 28 L 63 15 L 72 28 Z" fill="#C4D7B2" />
+                </g>
+            </svg>
+            <span>soft peaks<span class="text-accent">.</span></span>
+        </a>
+        
+        <div class="hidden md:flex space-x-8 text-sm font-medium tracking-wide">
+            <a href="#cakes" class="hover:text-accent transition-colors">The Menu</a>
+            <a href="#about" class="hover:text-accent transition-colors">Our Vibe</a>
+        </div>
+
+        <div class="flex items-center space-x-4 z-50">
+            <button class="relative hover:scale-110 transition-transform group" onclick="toggleCart()">
+                <i data-lucide="shopping-bag" class="w-6 h-6"></i>
+                <span id="cart-badge" class="absolute -top-1 -right-1 bg-accent text-white text-[10px] w-4 h-4 flex items-center justify-center rounded-full opacity-0 transition-opacity">0</span>
+            </button>
+            <button class="md:hidden" onclick="toggleMenu()">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+            <a href="#cakes" class="hidden md:block bg-charcoal text-cream px-5 py-2 rounded-full text-sm font-bold hover:bg-accent transition-colors duration-300">Order Now</a>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 bg-cream z-40 transform translate-x-full transition-transform duration-300 flex flex-col justify-center items-center space-y-8 text-2xl font-display font-bold">
+        <button onclick="toggleMenu()" class="absolute top-6 right-6">
+            <i data-lucide="x" class="w-8 h-8"></i>
+        </button>
+        <a href="#cakes" onclick="toggleMenu()">The Menu</a>
+        <a href="#about" onclick="toggleMenu()">Our Vibe</a>
+    </div>
+
+    <!-- Cart Sidebar -->
+    <div id="cart-sidebar" class="fixed inset-y-0 right-0 w-full md:w-96 bg-white shadow-2xl z-[60] transform translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="p-6 border-b border-gray-100 flex justify-between items-center bg-cream">
+            <h2 class="font-display text-2xl font-bold flex items-center gap-2">
+                <i data-lucide="shopping-bag" class="w-5 h-5 text-accent"></i>
+                Your Tray
+            </h2>
+            <button onclick="toggleCart()" class="hover:rotate-90 transition-transform duration-300">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+        </div>
+        
+        <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-6">
+            <!-- Empty State -->
+            <div id="empty-cart-msg" class="flex flex-col items-center justify-center h-full text-gray-400 space-y-4">
+                <!-- Empty Cart Icon (Outline) -->
+                <svg class="w-16 h-16 opacity-30 grayscale" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <g stroke="#1A1A1A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M10 80 L 90 80 L 90 90 C 90 93 88 94 85 94 L 15 94 C 12 94 10 93 10 90 Z" fill="#D6C098" />
+                        <path d="M10 80 L 90 80 L 90 35 L 10 55 Z" fill="#F3EAC0" />
+                        <circle cx="65" cy="35" r="12" fill="#FF6B6B" />
+                    </g>
+                </svg>
+                <p>Your tray is empty.</p>
+                <button onclick="toggleCart(); window.location.href='#cakes'" class="text-accent font-bold underline">Start Ordering</button>
+            </div>
+        </div>
+
+        <div class="p-6 bg-cream border-t border-gray-100">
+            <div class="flex justify-between mb-4 font-bold text-lg">
+                <span>Total</span>
+                <span id="cart-total">Rp 0</span>
+            </div>
+            <button onclick="openCheckoutModal()" class="w-full bg-charcoal text-white py-4 rounded-xl font-bold hover:bg-accent transition-colors disabled:opacity-50 disabled:cursor-not-allowed" id="checkout-btn" disabled>
+                Checkout ->
+            </button>
+        </div>
+    </div>
+    
+    <!-- Cart Overlay Backdrop -->
+    <div id="cart-backdrop" onclick="toggleCart()" class="fixed inset-0 bg-black/20 backdrop-blur-sm z-[55] hidden opacity-0 transition-opacity duration-300"></div>
+
+    <!-- Hero Section -->
+    <header class="relative pt-32 pb-16 px-6 min-h-screen flex flex-col justify-center overflow-hidden">
+        <!-- Abstract Background Shapes -->
+        <div class="absolute top-20 right-[-10%] w-96 h-96 bg-butter rounded-full blur-3xl opacity-50 -z-10 animate-pulse"></div>
+        <div class="absolute bottom-20 left-[-10%] w-72 h-72 bg-matcha rounded-full blur-3xl opacity-30 -z-10"></div>
+
+        <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+            <div class="space-y-8 relative z-10 order-2 md:order-1">
+                <!-- Icon Removed from Badge -->
+                <div class="inline-flex items-center gap-2 bg-butter text-charcoal px-4 py-1 rounded-full text-xs font-bold tracking-widest uppercase border border-charcoal">
+                    Est. 2025
+                </div>
+                <h1 class="font-display text-5xl md:text-7xl font-extrabold leading-[1.1]">
+                    Not your <br> 
+                    <span class="italic font-light text-accent">grandma's</span> <br>
+                    cheesecake.
+                </h1>
+                <p class="text-lg md:text-xl text-gray-600 max-w-md leading-relaxed">
+                    We bake feelings. Seriously. The creamiest cheesecakes in town. From slices to whole cakes for your special days. ✨
+                </p>
+                <div class="flex items-center space-x-4 pt-4">
+                    <a href="#cakes" class="bg-charcoal text-cream px-8 py-4 rounded-full font-bold hover:scale-105 transition-transform duration-300 shadow-lg hover:shadow-accent/50">Order Cake</a>
+                </div>
+            </div>
+            
+            <div class="relative order-1 md:order-2 flex justify-center items-center mt-8 md:mt-0 animate-float">
+                <!-- Wrapper to anchor the badge to the image -->
+                <div class="relative inline-block group">
+                    <!-- Rotating Text Circle (Icon Removed from Center) -->
+                    <div class="absolute -top-6 -right-6 md:-top-10 md:-right-10 w-24 h-24 md:w-32 md:h-32 bg-accent rounded-full flex items-center justify-center animate-spin-slow z-20 shadow-lg border-2 border-white pointer-events-none">
+                         <svg viewBox="0 0 100 100" width="100" height="100" class="w-full h-full fill-white">
+                            <defs>
+                                <path id="circle" d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" />
+                            </defs>
+                            <text font-size="12" font-weight="bold">
+                                <textPath xlink:href="#circle" startOffset="0%">
+                                    SOFT PEAKS • EST 2025 • SOFT PEAKS • EST 2025 •
+                                </textPath>
+                            </text>
+                        </svg>
+                        <!-- Center Icon REMOVED -->
+                    </div>
+                    
+                    <!-- Image Container -->
+                    <div class="relative overflow-hidden rounded-[2rem] border-2 border-charcoal shadow-[8px_8px_0px_0px_rgba(26,26,26,1)] transition-transform duration-300 group-hover:translate-x-1 group-hover:translate-y-1 group-hover:shadow-none bg-white w-[280px] md:w-[340px]">
+                        <img src="https://www.marthastewart.com/thmb/m6R1D2iuHvVxM8u7RJz7c-Us8Rg=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/MSL-865202-new-york-cheesecake-hero-horiz-0723-84e3c796119d408581d1ef4d02d801cd.jpg" alt="Classic Cheesecake" class="w-full h-[360px] md:h-[420px] object-cover hover:scale-105 transition-transform duration-700">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Infinite Marquee -->
+    <div class="bg-charcoal text-cream py-4 overflow-hidden border-y-2 border-charcoal">
+        <div class="whitespace-nowrap animate-marquee font-display font-bold text-2xl tracking-widest flex space-x-12">
+            <span>SOFT PEAKS</span> <span>✦</span> <span>MELT IN YOUR MOUTH</span> <span>✦</span> <span>NO BAD VIBES</span> <span>✦</span> <span>PURE BLISS</span> <span>✦</span>
+            <span>SOFT PEAKS</span> <span>✦</span> <span>MELT IN YOUR MOUTH</span> <span>✦</span> <span>NO BAD VIBES</span> <span>✦</span> <span>PURE BLISS</span> <span>✦</span>
+            <span>SOFT PEAKS</span> <span>✦</span> <span>MELT IN YOUR MOUTH</span> <span>✦</span> <span>NO BAD VIBES</span> <span>✦</span> <span>PURE BLISS</span> <span>✦</span>
+        </div>
+    </div>
+
+    <!-- Menu Section: Cheesecakes -->
+    <!-- Added more bottom padding (pb-48) to prevent overlap with the curve section below -->
+    <section id="cakes" class="pt-24 pb-48 px-6 max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row justify-between items-end mb-12">
+            <div>
+                <h2 class="font-display text-4xl md:text-5xl font-bold mb-2">The Lineup <span class="text-accent">.</span></h2>
+                <p class="text-gray-600">Select your flavor and size. Perfect for yourself or a party.</p>
+            </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 justify-center">
+            <!-- Product 1: The OG -->
+            <div class="group bg-white rounded-[2rem] p-4 border border-gray-100 hover:border-butter-dark transition-all duration-300 hover:shadow-lg">
+                <div class="relative bg-cream rounded-[1.5rem] overflow-hidden mb-4 shadow-sm h-64">
+                    <div class="absolute top-4 left-4 bg-butter px-3 py-1 rounded-full text-xs font-bold z-10 border border-charcoal/5">BESTSELLER</div>
+                    <img src="https://res.cloudinary.com/hksqkdlah/image/upload/c_fill,dpr_2.0,f_auto,fl_lossy.progressive.strip_profile,g_faces:auto,h_599,q_auto:low/22870_sfs-foolproof-new-york-style-cheesecake-14" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="The OG">
+                </div>
+                <div>
+                    <h3 class="font-display text-xl font-bold">The OG Cloud 9</h3>
+                    <p class="text-gray-500 text-xs mt-1 mb-4 h-10">Classic New York style, Madagascar vanilla bean, buttery graham crust.</p>
+                    
+                    <!-- Variant Selector -->
+                    <div class="space-y-3">
+                        <select id="variant-1" class="w-full bg-cream border border-gray-200 rounded-lg px-3 py-2 text-sm font-bold text-charcoal focus:ring-1 focus:ring-accent focus:outline-none appearance-none cursor-pointer">
+                            <option value="Slice|28000">🍰 Slice - Rp 28.000</option>
+                            <option value="Whole 15cm|165000">🎂 Whole 15cm - Rp 165.000</option>
+                            <option value="Whole 20cm|280000">🎂 Whole 20cm - Rp 280.000</option>
+                        </select>
+                        <button onclick="addToCart(1, 'The OG Cloud 9', 'https://res.cloudinary.com/hksqkdlah/image/upload/c_fill,dpr_2.0,f_auto,fl_lossy.progressive.strip_profile,g_faces:auto,h_599,q_auto:low/22870_sfs-foolproof-new-york-style-cheesecake-14')" class="w-full bg-charcoal text-white py-3 rounded-xl font-bold hover:bg-accent transition-colors flex justify-center items-center gap-2">
+                            <span>Add</span>
+                            <i data-lucide="plus" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 2: Chocolate -->
+            <div class="group bg-white rounded-[2rem] p-4 border border-gray-100 hover:border-butter-dark transition-all duration-300 hover:shadow-lg">
+                <div class="relative bg-cream rounded-[1.5rem] overflow-hidden mb-4 shadow-sm h-64">
+                    <img src="https://www.justsotasty.com/wp-content/uploads/2021/06/Layered-Chocolate-Cheesecake-2.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Burnt Basque">
+                </div>
+                <div>
+                    <h3 class="font-display text-xl font-bold">Cocoa Noir</h3>
+                    <p class="text-gray-500 text-xs mt-1 mb-4 h-10">Belgian dark chocolate layered cheesecake, silky chocolate ganache topping, dark cookie crust.</p>
+                    
+                    <!-- Variant Selector -->
+                    <div class="space-y-3">
+                        <select id="variant-2" class="w-full bg-cream border border-gray-200 rounded-lg px-3 py-2 text-sm font-bold text-charcoal focus:ring-1 focus:ring-accent focus:outline-none appearance-none cursor-pointer">
+                            <option value="Slice|32000">🍰 Slice - Rp 32.000</option>
+                            <option value="Whole 15cm|185000">🎂 Whole 15cm - Rp 185.000</option>
+                            <option value="Whole 20cm|310000">🎂 Whole 20cm - Rp 310.000</option>
+                        </select>
+                        <button onclick="addToCart(2, 'Cocoa Noir', 'https://www.justsotasty.com/wp-content/uploads/2021/06/Layered-Chocolate-Cheesecake-2.jpg')" class="w-full bg-charcoal text-white py-3 rounded-xl font-bold hover:bg-accent transition-colors flex justify-center items-center gap-2">
+                            <span>Add</span>
+                            <i data-lucide="plus" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 3: Matcha -->
+            <div class="group bg-white rounded-[2rem] p-4 border border-gray-100 hover:border-butter-dark transition-all duration-300 hover:shadow-lg">
+                <div class="relative bg-cream rounded-[1.5rem] overflow-hidden mb-4 shadow-sm h-64">
+                    <div class="absolute top-4 left-4 bg-matcha text-charcoal px-3 py-1 rounded-full text-xs font-bold z-10 border border-charcoal/5">LIMITED</div>
+                    <img src="https://addictedtodates.com/wp-content/uploads/2022/11/vegan-matcha-cheesecake.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Matcha">
+                </div>
+                <div>
+                    <h3 class="font-display text-xl font-bold">Kyoto Zen</h3>
+                    <p class="text-gray-500 text-xs mt-1 mb-4 h-10">Premium Uji matcha grade, smooth creamy texture, buttery biscuit crust.</p>
+                    
+                    <!-- Variant Selector -->
+                    <div class="space-y-3">
+                        <select id="variant-3" class="w-full bg-cream border border-gray-200 rounded-lg px-3 py-2 text-sm font-bold text-charcoal focus:ring-1 focus:ring-accent focus:outline-none appearance-none cursor-pointer">
+                            <option value="Slice|35000">🍰 Slice - Rp 35.000</option>
+                            <option value="Whole 15cm|195000">🎂 Whole 15cm - Rp 195.000</option>
+                            <option value="Whole 20cm|330000">🎂 Whole 20cm - Rp 330.000</option>
+                        </select>
+                        <button onclick="addToCart(3, 'Kyoto Zen', 'https://addictedtodates.com/wp-content/uploads/2022/11/vegan-matcha-cheesecake.jpg')" class="w-full bg-charcoal text-white py-3 rounded-xl font-bold hover:bg-accent transition-colors flex justify-center items-center gap-2">
+                            <span>Add</span>
+                            <i data-lucide="plus" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 4: Berry (New) -->
+            <div class="group bg-white rounded-[2rem] p-4 border border-gray-100 hover:border-butter-dark transition-all duration-300 hover:shadow-lg">
+                <div class="relative bg-cream rounded-[1.5rem] overflow-hidden mb-4 shadow-sm h-64">
+                    <img src="https://i0.wp.com/recipesbycarina.com/wp-content/uploads/2020/08/Berry-Cheesecake-Recipe-scaled.jpg?fit=1920%2C2560&ssl=1" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Berry">
+                </div>
+                <div>
+                    <h3 class="font-display text-xl font-bold">Scarlet Swirl</h3>
+                    <p class="text-gray-500 text-xs mt-1 mb-4 h-10">Velvety vanilla bean base, fresh homemade strawberry compote topping.</p>
+                    
+                    <!-- Variant Selector -->
+                    <div class="space-y-3">
+                        <select id="variant-4" class="w-full bg-cream border border-gray-200 rounded-lg px-3 py-2 text-sm font-bold text-charcoal focus:ring-1 focus:ring-accent focus:outline-none appearance-none cursor-pointer">
+                            <option value="Slice|32000">🍰 Slice - Rp 32.000</option>
+                            <option value="Whole 15cm|185000">🎂 Whole 15cm - Rp 185.000</option>
+                            <option value="Whole 20cm|310000">🎂 Whole 20cm - Rp 310.000</option>
+                        </select>
+                        <button onclick="addToCart(4, 'Berry Bliss', 'https://i0.wp.com/recipesbycarina.com/wp-content/uploads/2020/08/Berry-Cheesecake-Recipe-scaled.jpg?fit=1920%2C2560&ssl=1')" class="w-full bg-charcoal text-white py-3 rounded-xl font-bold hover:bg-accent transition-colors flex justify-center items-center gap-2">
+                            <span>Add</span>
+                            <i data-lucide="plus" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 5: Lotus (New) -->
+            <div class="group bg-white rounded-[2rem] p-4 border border-gray-100 hover:border-butter-dark transition-all duration-300 hover:shadow-lg">
+                <div class="relative bg-cream rounded-[1.5rem] overflow-hidden mb-4 shadow-sm h-64">
+                    <img src="https://scottishscran.com/wp-content/uploads/2023/05/Biscoff-cheesecake-final6-1200x800-1-720x720.png" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Lotus">
+                </div>
+                <div>
+                    <h3 class="font-display text-xl font-bold">Golden Lotus</h3>
+                    <p class="text-gray-500 text-xs mt-1 mb-4 h-10">Creamy Biscoff spread infused batter, caramelized biscuit crust, cookie crumble.</p>
+                    
+                    <!-- Variant Selector -->
+                    <div class="space-y-3">
+                        <select id="variant-5" class="w-full bg-cream border border-gray-200 rounded-lg px-3 py-2 text-sm font-bold text-charcoal focus:ring-1 focus:ring-accent focus:outline-none appearance-none cursor-pointer">
+                            <option value="Slice|35000">🍰 Slice - Rp 35.000</option>
+                            <option value="Whole 15cm|195000">🎂 Whole 15cm - Rp 195.000</option>
+                            <option value="Whole 20cm|330000">🎂 Whole 20cm - Rp 330.000</option>
+                        </select>
+                        <button onclick="addToCart(5, 'Golden Lotus', 'https://scottishscran.com/wp-content/uploads/2023/05/Biscoff-cheesecake-final6-1200x800-1-720x720.png')" class="w-full bg-charcoal text-white py-3 rounded-xl font-bold hover:bg-accent transition-colors flex justify-center items-center gap-2">
+                            <span>Add</span>
+                            <i data-lucide="plus" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Vibe/About Section -->
+    <section id="about" class="py-20 bg-butter rounded-t-[3rem] -mt-10 relative z-10 border-t border-charcoal/5">
+        <div class="max-w-5xl mx-auto px-6 text-center">
+            <!-- Icon replaced with new brand icon (Outline Style) -->
+            <svg class="w-16 h-16 mx-auto mb-6" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <g stroke="#1A1A1A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M10 80 L 90 80 L 90 90 L 10 90 Z" fill="#D6C098" />
+                    <path d="M10 80 L 90 80 L 90 35 L 10 55 Z" fill="#FDFBF7" />
+                    <circle cx="65" cy="35" r="12" fill="#FF6B6B" />
+                </g>
+            </svg>
+            <h2 class="font-display text-4xl md:text-6xl font-bold mb-8 leading-tight">Handcrafted with obsession.<br>Eaten with zero regrets.</h2>
+            <p class="text-lg md:text-xl text-charcoal/80 mb-10 max-w-2xl mx-auto">
+                We started Soft Peaks because we were tired of dry, boring cakes. Our recipe is simple: premium ingredients, slow baking process, and a whole lot of love. No artificial nonsense, just pure cheesy goodness.
+            </p>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm font-bold tracking-widest uppercase">
+                <div class="border border-charcoal rounded-xl py-6 hover:bg-white transition-colors cursor-default">Locally Sourced</div>
+                <div class="border border-charcoal rounded-xl py-6 hover:bg-white transition-colors cursor-default">Small Batch</div>
+                <div class="border border-charcoal rounded-xl py-6 hover:bg-white transition-colors cursor-default">No Preservatives</div>
+                <div class="border border-charcoal rounded-xl py-6 hover:bg-white transition-colors cursor-default">100% Yummy</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-charcoal text-cream pt-20 pb-10 px-6">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-12 border-b border-white/10 pb-12">
+            <div class="md:col-span-2">
+                <h3 class="font-display text-3xl font-bold mb-4 flex items-center gap-2">
+                    <!-- Icon Outline Style (Reverted to Black Stroke as requested) -->
+                    <svg class="w-8 h-8" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <g stroke="#1A1A1A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M10 80 L 90 80 L 90 90 L 10 90 Z" fill="#D6C098" />
+                            <path d="M10 80 L 90 80 L 90 35 L 10 55 Z" fill="#F3EAC0" />
+                            <circle cx="65" cy="35" r="12" fill="#FF6B6B" />
+                        </g>
+                    </svg>
+                    <span>soft peaks<span class="text-accent">.</span></span>
+                </h3>
+                <p class="text-gray-400 max-w-xs">Your daily dose of happiness. Visit our studio or order online for delivery.</p>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4">Explore</h4>
+                <ul class="space-y-2 text-gray-400">
+                    <li><a href="#cakes" class="hover:text-white transition-colors">Cakes</a></li>
+                    <li><a href="#about" class="hover:text-white transition-colors">Our Story</a></li>
+                    <li><a href="#about" class="hover:text-white transition-colors">FAQ</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4">Stay in the loop</h4>
+                <p class="text-gray-400 text-sm mb-4">Get 10% off your first order.</p>
+                <div class="flex">
+                    <input type="email" placeholder="Email address" class="bg-white/10 border-none rounded-l-lg px-4 py-2 w-full focus:ring-1 focus:ring-accent text-sm focus:outline-none text-white">
+                    <button onclick="alert('Subscribed! Check your email.')" class="bg-accent text-white px-4 rounded-r-lg font-bold hover:bg-white hover:text-charcoal transition-colors">OK</button>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-gray-500">
+            <p>&copy; 2025 Soft Peaks Cheesecake. All rights reserved.</p>
+            <div class="flex space-x-6 mt-4 md:mt-0">
+                <a href="#" class="hover:text-white">Instagram</a>
+                <a href="#" class="hover:text-white">TikTok</a>
+                <a href="#" class="hover:text-white">Twitter</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 left-1/2 transform -translate-x-1/2 bg-charcoal text-white px-6 py-3 rounded-full shadow-xl flex items-center space-x-3 transition-all duration-300 translate-y-24 opacity-0 z-[70]">
+        <i data-lucide="check-circle" class="text-matcha w-5 h-5"></i>
+        <span class="text-sm font-medium"><span id="toast-message">Item</span> added to bag!</span>
+    </div>
+
+    <!-- Checkout Modal with Form -->
+    <div id="checkout-modal" class="fixed inset-0 bg-black/50 z-[80] hidden flex items-center justify-center backdrop-blur-sm p-4">
+        <div class="bg-cream rounded-[2rem] p-8 max-w-sm w-full shadow-2xl transform transition-all scale-95 opacity-0 relative" id="checkout-modal-content">
+             <button onclick="closeCheckoutModal()" class="absolute top-4 right-4 text-gray-500 hover:text-charcoal">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+            <h2 class="font-display text-2xl font-bold mb-2">Finalize Order</h2>
+            <p class="text-gray-600 mb-6 text-sm">We'll direct you to WhatsApp to complete your payment and delivery.</p>
+            
+            <form onsubmit="submitOrder(event)" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-bold text-charcoal mb-1">Your Name</label>
+                    <input type="text" id="cust-name" required placeholder="e.g. Budi" class="w-full bg-white border border-gray-200 rounded-lg px-4 py-2 focus:ring-2 focus:ring-accent focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-sm font-bold text-charcoal mb-1">Notes (Optional)</label>
+                    <textarea id="cust-notes" rows="2" placeholder="e.g. Extra candles, birthday message" class="w-full bg-white border border-gray-200 rounded-lg px-4 py-2 focus:ring-2 focus:ring-accent focus:outline-none"></textarea>
+                </div>
+                <div class="pt-2">
+                     <button type="submit" class="w-full bg-green-600 text-white py-3 rounded-xl font-bold hover:bg-green-700 transition-colors flex justify-center items-center gap-2">
+                        <span>Send to WhatsApp</span>
+                        <i data-lucide="message-circle" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // --- State ---
+        let cart = [];
+        
+        // --- Elements ---
+        const cartSidebar = document.getElementById('cart-sidebar');
+        const cartBackdrop = document.getElementById('cart-backdrop');
+        const cartBadge = document.getElementById('cart-badge');
+        const cartItemsContainer = document.getElementById('cart-items');
+        const emptyCartMsg = document.getElementById('empty-cart-msg');
+        const cartTotalEl = document.getElementById('cart-total');
+        const checkoutBtn = document.getElementById('checkout-btn');
+        const toast = document.getElementById('toast');
+        const toastMsg = document.getElementById('toast-message');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        const checkoutModal = document.getElementById('checkout-modal');
+        const checkoutModalContent = document.getElementById('checkout-modal-content');
+
+        // --- Utils ---
+        const formatRupiah = (number) => {
+            return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0, maximumFractionDigits: 0 }).format(number);
+        }
+
+        // --- UI Functions ---
+
+        function toggleMenu() {
+            const isOpen = !mobileMenu.classList.contains('translate-x-full');
+            if (isOpen) {
+                mobileMenu.classList.add('translate-x-full');
+            } else {
+                mobileMenu.classList.remove('translate-x-full');
+            }
+        }
+
+        function toggleCart() {
+            const isClosed = cartSidebar.classList.contains('translate-x-full');
+            if (isClosed) {
+                // Open Cart
+                cartSidebar.classList.remove('translate-x-full');
+                cartBackdrop.classList.remove('hidden');
+                setTimeout(() => cartBackdrop.classList.remove('opacity-0'), 10);
+            } else {
+                // Close Cart
+                cartSidebar.classList.add('translate-x-full');
+                cartBackdrop.classList.add('opacity-0');
+                setTimeout(() => cartBackdrop.classList.add('hidden'), 300);
+            }
+        }
+
+        // --- Cart Logic ---
+
+        function addToCart(productId, name, image) {
+            // Get selected variant
+            const selectEl = document.getElementById('variant-' + productId);
+            const value = selectEl.value;
+            const [variantName, priceString] = value.split('|');
+            const price = parseInt(priceString);
+
+            // Add item with specific variant to cart
+            cart.push({ 
+                name: name, 
+                variant: variantName, 
+                price: price, 
+                image: image 
+            });
+
+            renderCartItems();
+            updateBadge();
+            showToast(`${name} (${variantName})`);
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            renderCartItems();
+            updateBadge();
+        }
+
+        function renderCartItems() {
+            const total = cart.reduce((sum, item) => sum + item.price, 0);
+            cartTotalEl.innerText = formatRupiah(total);
+
+            if (cart.length === 0) {
+                emptyCartMsg.style.display = 'flex';
+                cartItemsContainer.innerHTML = '';
+                cartItemsContainer.appendChild(emptyCartMsg);
+                checkoutBtn.disabled = true;
+            } else {
+                emptyCartMsg.style.display = 'none';
+                checkoutBtn.disabled = false;
+                
+                cartItemsContainer.innerHTML = '';
+                cart.forEach((item, index) => {
+                    const itemEl = document.createElement('div');
+                    itemEl.className = 'flex items-center gap-4 bg-cream/50 p-3 rounded-xl border border-gray-100';
+                    itemEl.innerHTML = `
+                        <img src="${item.image}" class="w-16 h-16 rounded-lg object-cover bg-gray-200">
+                        <div class="flex-1">
+                            <h4 class="font-bold text-sm leading-tight">${item.name}</h4>
+                            <span class="text-xs text-gray-500 block mb-1">${item.variant}</span>
+                            <span class="text-sm font-bold text-charcoal">${formatRupiah(item.price)}</span>
+                        </div>
+                        <button onclick="removeFromCart(${index})" class="text-gray-400 hover:text-red-500 p-2">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                    `;
+                    cartItemsContainer.appendChild(itemEl);
+                });
+                lucide.createIcons();
+            }
+        }
+
+        function updateBadge() {
+            cartBadge.innerText = cart.length;
+            if (cart.length > 0) {
+                cartBadge.classList.remove('opacity-0');
+                cartBadge.classList.add('scale-125');
+                setTimeout(() => cartBadge.classList.remove('scale-125'), 200);
+            } else {
+                cartBadge.classList.add('opacity-0');
+            }
+        }
+
+        function showToast(itemName) {
+            toastMsg.innerText = itemName;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3000);
+        }
+
+        // --- Checkout Flow ---
+
+        function openCheckoutModal() {
+            toggleCart(); // Close cart
+            checkoutModal.classList.remove('hidden');
+            setTimeout(() => {
+                checkoutModalContent.classList.remove('scale-95', 'opacity-0');
+                checkoutModalContent.classList.add('scale-100', 'opacity-100');
+            }, 10);
+        }
+
+        function closeCheckoutModal() {
+             checkoutModalContent.classList.remove('scale-100', 'opacity-100');
+             checkoutModalContent.classList.add('scale-95', 'opacity-0');
+             setTimeout(() => {
+                checkoutModal.classList.add('hidden');
+             }, 300);
+        }
+
+        function submitOrder(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('cust-name').value;
+            const notes = document.getElementById('cust-notes').value;
+            
+            // 1. Compile Item List
+            // We group items to make it neater, but now considering variants
+            // Key format: "Item Name - Variant"
+            const itemCounts = {};
+            let totalPrice = 0;
+            
+            cart.forEach(item => {
+                const key = `${item.name} (${item.variant})`;
+                itemCounts[key] = (itemCounts[key] || 0) + 1;
+                totalPrice += item.price;
+            });
+            
+            let message = `Hi Soft Peaks! 👋\nI'd like to place an order.\n\n`;
+            message += `👤 *Name:* ${name}\n`;
+            message += `📝 *Notes:* ${notes || '-'}\n\n`;
+            message += `🛒 *Order Details:*\n`;
+            
+            for (const [itemKey, count] of Object.entries(itemCounts)) {
+                message += `• ${count}x ${itemKey}\n`;
+            }
+            
+            message += `\n💰 *Total Estimate:* ${formatRupiah(totalPrice)}\n`;
+            message += `\n--------------------------------\n`;
+            message += `Please confirm my order. Thank you! ✨`;
+
+            // 2. Open WhatsApp
+            // Ganti nomor ini dengan nomor WhatsApp bisnis kamu (Format: 628...)
+            const phoneNumber = "628123456789"; // Nomor dummy/gimmick
+            const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+            
+            window.open(url, '_blank');
+            
+            // 3. Close Modal & Reset
+            closeCheckoutModal();
+            cart = [];
+            renderCartItems();
+            updateBadge();
+        }
+
+        // Sticky Nav Logic
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-sm');
+            } else {
+                nav.classList.remove('shadow-sm');
+            }
+        });
+    </script>
+</body>
+</html>
