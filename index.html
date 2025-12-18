@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Soft Peaks</title>
     
-    <!-- Favicon (Updated with Black Outline) -->
+    <!-- Favicon -->
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><g stroke=%22%231A1A1A%22 stroke-width=%223%22 stroke-linejoin=%22round%22><path d=%22M10 80 L 90 80 L 90 90 C 90 92 88 93 85 93 L 15 93 C 12 93 10 92 10 90 Z%22 fill=%22%23D6C098%22/><path d=%22M10 80 L 90 80 L 90 35 L 10 55 Z%22 fill=%22%23F3EAC0%22/><circle cx=%2265%22 cy=%2235%22 r=%2212%22 fill=%22%23FF6B6B%22/><path d=%22M58 28 L 60 18 L 68 28 Z%22 fill=%22%23C4D7B2%22/></g></svg>">
 
-    <!-- Google Fonts: Syne (Gen Z Headings) & DM Sans (Clean Body) -->
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -19,7 +19,7 @@
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
 
-    <!-- Custom Config for Aesthetics -->
+    <!-- Custom Config -->
     <script>
         tailwind.config = {
             theme: {
@@ -60,25 +60,22 @@
 
     <style>
         /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #FDFBF7;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #EAD890;
-            border-radius: 10px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #1A1A1A;
-        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #FDFBF7; }
+        ::-webkit-scrollbar-thumb { background: #EAD890; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #1A1A1A; }
         
         /* Hide number input arrows */
         input[type=number]::-webkit-inner-spin-button, 
-        input[type=number]::-webkit-outer-spin-button { 
-            -webkit-appearance: none; 
-            margin: 0; 
+        input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+
+        /* FAQ Accordion Transition */
+        details > summary { list-style: none; }
+        details > summary::-webkit-details-marker { display: none; }
+        details[open] summary ~ * { animation: sweep .3s ease-in-out; }
+        @keyframes sweep {
+            0%    {opacity: 0; transform: translateY(-10px)}
+            100%  {opacity: 1; transform: translateY(0)}
         }
     </style>
 </head>
@@ -87,18 +84,12 @@
     <!-- Navbar -->
     <nav class="fixed w-full z-50 transition-all duration-300 backdrop-blur-md bg-cream/90 border-b border-charcoal/5 px-6 py-4 flex justify-between items-center shadow-sm">
         <a href="#" class="font-display font-bold text-2xl tracking-tight z-50 flex items-center gap-2 group">
-            <!-- Custom SVG Icon: Outline Style -->
             <svg class="w-10 h-10 transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
                 <g stroke="#1A1A1A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                    <!-- Crust Layer (Bottom) -->
                     <path d="M10 80 L 90 80 L 90 90 C 90 93 88 94 85 93 L 15 93 C 12 93 10 92 10 90 Z" fill="#D6C098" />
-                    <!-- Cheese Body (Wedge) -->
                     <path d="M10 80 L 90 80 L 90 35 L 10 55 Z" fill="#F3EAC0" />
-                    <!-- Highlight/Glaze on top edge (No Stroke for glaze to keep it subtle, or just fill) -->
                     <path d="M10 55 L 90 35 L 90 42 L 10 62 Z" fill="#FFF8E7" opacity="0.5" stroke="none" />
-                    <!-- Strawberry Topping -->
                     <circle cx="65" cy="35" r="12" fill="#FF6B6B" />
-                    <!-- Leaf -->
                     <path d="M58 28 L 63 15 L 72 28 Z" fill="#C4D7B2" />
                 </g>
             </svg>
@@ -108,6 +99,7 @@
         <div class="hidden md:flex space-x-8 text-sm font-medium tracking-wide">
             <a href="#cakes" class="hover:text-accent transition-colors">The Menu</a>
             <a href="#about" class="hover:text-accent transition-colors">Our Vibe</a>
+            <a href="#faq" class="hover:text-accent transition-colors">FAQ</a>
         </div>
 
         <div class="flex items-center space-x-4 z-50">
@@ -129,6 +121,7 @@
         </button>
         <a href="#cakes" onclick="toggleMenu()">The Menu</a>
         <a href="#about" onclick="toggleMenu()">Our Vibe</a>
+        <a href="#faq" onclick="toggleMenu()">FAQ</a>
     </div>
 
     <!-- Cart Sidebar -->
@@ -146,7 +139,6 @@
         <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-6">
             <!-- Empty State -->
             <div id="empty-cart-msg" class="flex flex-col items-center justify-center h-full text-gray-400 space-y-4">
-                <!-- Empty Cart Icon (Outline) -->
                 <svg class="w-16 h-16 opacity-30 grayscale" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
                     <g stroke="#1A1A1A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M10 80 L 90 80 L 90 90 C 90 93 88 94 85 94 L 15 94 C 12 94 10 93 10 90 Z" fill="#D6C098" />
@@ -175,13 +167,11 @@
 
     <!-- Hero Section -->
     <header class="relative pt-32 pb-16 px-6 min-h-screen flex flex-col justify-center overflow-hidden">
-        <!-- Abstract Background Shapes -->
         <div class="absolute top-20 right-[-10%] w-96 h-96 bg-butter rounded-full blur-3xl opacity-50 -z-10 animate-pulse"></div>
         <div class="absolute bottom-20 left-[-10%] w-72 h-72 bg-matcha rounded-full blur-3xl opacity-30 -z-10"></div>
 
         <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
             <div class="space-y-8 relative z-10 order-2 md:order-1">
-                <!-- Icon Removed from Badge -->
                 <div class="inline-flex items-center gap-2 bg-butter text-charcoal px-4 py-1 rounded-full text-xs font-bold tracking-widest uppercase border border-charcoal">
                     Est. 2025
                 </div>
@@ -199,9 +189,7 @@
             </div>
             
             <div class="relative order-1 md:order-2 flex justify-center items-center mt-8 md:mt-0 animate-float">
-                <!-- Wrapper to anchor the badge to the image -->
                 <div class="relative inline-block group">
-                    <!-- Rotating Text Circle (Icon Removed from Center) -->
                     <div class="absolute -top-6 -right-6 md:-top-10 md:-right-10 w-24 h-24 md:w-32 md:h-32 bg-accent rounded-full flex items-center justify-center animate-spin-slow z-20 shadow-lg border-2 border-white pointer-events-none">
                          <svg viewBox="0 0 100 100" width="100" height="100" class="w-full h-full fill-white">
                             <defs>
@@ -213,10 +201,8 @@
                                 </textPath>
                             </text>
                         </svg>
-                        <!-- Center Icon REMOVED -->
                     </div>
                     
-                    <!-- Image Container -->
                     <div class="relative overflow-hidden rounded-[2rem] border-2 border-charcoal shadow-[8px_8px_0px_0px_rgba(26,26,26,1)] transition-transform duration-300 group-hover:translate-x-1 group-hover:translate-y-1 group-hover:shadow-none bg-white w-[280px] md:w-[340px]">
                         <img src="https://www.marthastewart.com/thmb/m6R1D2iuHvVxM8u7RJz7c-Us8Rg=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/MSL-865202-new-york-cheesecake-hero-horiz-0723-84e3c796119d408581d1ef4d02d801cd.jpg" alt="Classic Cheesecake" class="w-full h-[360px] md:h-[420px] object-cover hover:scale-105 transition-transform duration-700">
                     </div>
@@ -234,9 +220,8 @@
         </div>
     </div>
 
-    <!-- Menu Section: Cheesecakes -->
-    <!-- Added more bottom padding (pb-48) to prevent overlap with the curve section below -->
-    <section id="cakes" class="pt-24 pb-48 px-6 max-w-7xl mx-auto">
+    <!-- Menu Section -->
+    <section id="cakes" class="pt-24 pb-20 px-6 max-w-7xl mx-auto">
         <div class="flex flex-col md:flex-row justify-between items-end mb-12">
             <div>
                 <h2 class="font-display text-4xl md:text-5xl font-bold mb-2">The Lineup <span class="text-accent">.</span></h2>
@@ -254,8 +239,6 @@
                 <div>
                     <h3 class="font-display text-xl font-bold">The OG Cloud 9</h3>
                     <p class="text-gray-500 text-xs mt-1 mb-4 h-10">Classic New York style, Madagascar vanilla bean, buttery graham crust.</p>
-                    
-                    <!-- Variant Selector -->
                     <div class="space-y-3">
                         <select id="variant-1" class="w-full bg-cream border border-gray-200 rounded-lg px-3 py-2 text-sm font-bold text-charcoal focus:ring-1 focus:ring-accent focus:outline-none appearance-none cursor-pointer">
                             <option value="Slice|28000">🍰 Slice - Rp 28.000</option>
@@ -273,13 +256,11 @@
             <!-- Product 2: Chocolate -->
             <div class="group bg-white rounded-[2rem] p-4 border border-gray-100 hover:border-butter-dark transition-all duration-300 hover:shadow-lg">
                 <div class="relative bg-cream rounded-[1.5rem] overflow-hidden mb-4 shadow-sm h-64">
-                    <img src="https://www.justsotasty.com/wp-content/uploads/2021/06/Layered-Chocolate-Cheesecake-2.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Burnt Basque">
+                    <img src="https://www.justsotasty.com/wp-content/uploads/2021/06/Layered-Chocolate-Cheesecake-2.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Cocoa Noir">
                 </div>
                 <div>
                     <h3 class="font-display text-xl font-bold">Cocoa Noir</h3>
-                    <p class="text-gray-500 text-xs mt-1 mb-4 h-10">Belgian dark chocolate layered cheesecake, silky chocolate ganache topping, dark cookie crust.</p>
-                    
-                    <!-- Variant Selector -->
+                    <p class="text-gray-500 text-xs mt-1 mb-4 h-10">Belgian dark chocolate layered cheesecake, silky chocolate ganache topping.</p>
                     <div class="space-y-3">
                         <select id="variant-2" class="w-full bg-cream border border-gray-200 rounded-lg px-3 py-2 text-sm font-bold text-charcoal focus:ring-1 focus:ring-accent focus:outline-none appearance-none cursor-pointer">
                             <option value="Slice|32000">🍰 Slice - Rp 32.000</option>
@@ -303,8 +284,6 @@
                 <div>
                     <h3 class="font-display text-xl font-bold">Kyoto Zen</h3>
                     <p class="text-gray-500 text-xs mt-1 mb-4 h-10">Premium Uji matcha grade, smooth creamy texture, buttery biscuit crust.</p>
-                    
-                    <!-- Variant Selector -->
                     <div class="space-y-3">
                         <select id="variant-3" class="w-full bg-cream border border-gray-200 rounded-lg px-3 py-2 text-sm font-bold text-charcoal focus:ring-1 focus:ring-accent focus:outline-none appearance-none cursor-pointer">
                             <option value="Slice|35000">🍰 Slice - Rp 35.000</option>
@@ -319,7 +298,7 @@
                 </div>
             </div>
 
-            <!-- Product 4: Berry (New) -->
+            <!-- Product 4: Berry -->
             <div class="group bg-white rounded-[2rem] p-4 border border-gray-100 hover:border-butter-dark transition-all duration-300 hover:shadow-lg">
                 <div class="relative bg-cream rounded-[1.5rem] overflow-hidden mb-4 shadow-sm h-64">
                     <img src="https://i0.wp.com/recipesbycarina.com/wp-content/uploads/2020/08/Berry-Cheesecake-Recipe-scaled.jpg?fit=1920%2C2560&ssl=1" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Berry">
@@ -327,15 +306,13 @@
                 <div>
                     <h3 class="font-display text-xl font-bold">Scarlet Swirl</h3>
                     <p class="text-gray-500 text-xs mt-1 mb-4 h-10">Velvety vanilla bean base, fresh homemade strawberry compote topping.</p>
-                    
-                    <!-- Variant Selector -->
                     <div class="space-y-3">
                         <select id="variant-4" class="w-full bg-cream border border-gray-200 rounded-lg px-3 py-2 text-sm font-bold text-charcoal focus:ring-1 focus:ring-accent focus:outline-none appearance-none cursor-pointer">
                             <option value="Slice|32000">🍰 Slice - Rp 32.000</option>
                             <option value="Whole 15cm|185000">🎂 Whole 15cm - Rp 185.000</option>
                             <option value="Whole 20cm|310000">🎂 Whole 20cm - Rp 310.000</option>
                         </select>
-                        <button onclick="addToCart(4, 'Berry Bliss', 'https://i0.wp.com/recipesbycarina.com/wp-content/uploads/2020/08/Berry-Cheesecake-Recipe-scaled.jpg?fit=1920%2C2560&ssl=1')" class="w-full bg-charcoal text-white py-3 rounded-xl font-bold hover:bg-accent transition-colors flex justify-center items-center gap-2">
+                        <button onclick="addToCart(4, 'Scarlet Swirl', 'https://i0.wp.com/recipesbycarina.com/wp-content/uploads/2020/08/Berry-Cheesecake-Recipe-scaled.jpg?fit=1920%2C2560&ssl=1')" class="w-full bg-charcoal text-white py-3 rounded-xl font-bold hover:bg-accent transition-colors flex justify-center items-center gap-2">
                             <span>Add</span>
                             <i data-lucide="plus" class="w-4 h-4"></i>
                         </button>
@@ -343,16 +320,14 @@
                 </div>
             </div>
 
-            <!-- Product 5: Lotus (New) -->
-            <div class="group bg-white rounded-[2rem] p-4 border border-gray-100 hover:border-butter-dark transition-all duration-300 hover:shadow-lg">
+             <!-- Product 5: Lotus -->
+             <div class="group bg-white rounded-[2rem] p-4 border border-gray-100 hover:border-butter-dark transition-all duration-300 hover:shadow-lg">
                 <div class="relative bg-cream rounded-[1.5rem] overflow-hidden mb-4 shadow-sm h-64">
                     <img src="https://scottishscran.com/wp-content/uploads/2023/05/Biscoff-cheesecake-final6-1200x800-1-720x720.png" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Lotus">
                 </div>
                 <div>
                     <h3 class="font-display text-xl font-bold">Golden Lotus</h3>
                     <p class="text-gray-500 text-xs mt-1 mb-4 h-10">Creamy Biscoff spread infused batter, caramelized biscuit crust, cookie crumble.</p>
-                    
-                    <!-- Variant Selector -->
                     <div class="space-y-3">
                         <select id="variant-5" class="w-full bg-cream border border-gray-200 rounded-lg px-3 py-2 text-sm font-bold text-charcoal focus:ring-1 focus:ring-accent focus:outline-none appearance-none cursor-pointer">
                             <option value="Slice|35000">🍰 Slice - Rp 35.000</option>
@@ -366,14 +341,12 @@
                     </div>
                 </div>
             </div>
-
         </div>
     </section>
 
     <!-- Vibe/About Section -->
     <section id="about" class="py-20 bg-butter rounded-t-[3rem] -mt-10 relative z-10 border-t border-charcoal/5">
         <div class="max-w-5xl mx-auto px-6 text-center">
-            <!-- Icon replaced with new brand icon (Outline Style) -->
             <svg class="w-16 h-16 mx-auto mb-6" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
                 <g stroke="#1A1A1A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M10 80 L 90 80 L 90 90 L 10 90 Z" fill="#D6C098" />
@@ -394,12 +367,72 @@
         </div>
     </section>
 
+    <!-- FAQ Section (NEW) -->
+    <section id="faq" class="py-20 bg-cream relative z-10">
+        <div class="max-w-3xl mx-auto px-6">
+            <h2 class="font-display text-4xl font-bold mb-12 text-center">Frequently Asked Qs <span class="text-accent">?</span></h2>
+            
+            <div class="space-y-4">
+                <!-- FAQ 1 -->
+                <details class="group bg-white rounded-2xl border border-gray-100 open:border-charcoal transition-colors">
+                    <summary class="flex items-center justify-between p-6 cursor-pointer font-bold text-lg select-none">
+                        <span>How long do the cakes last?</span>
+                        <span class="transition-transform duration-300 group-open:rotate-180">
+                            <i data-lucide="chevron-down"></i>
+                        </span>
+                    </summary>
+                    <div class="px-6 pb-6 text-gray-600 leading-relaxed">
+                        Our cheesecakes are best eaten fresh! They last up to 4 days in the fridge. We don't recommend freezing them as it might change the creamy texture.
+                    </div>
+                </details>
+
+                <!-- FAQ 2 -->
+                <details class="group bg-white rounded-2xl border border-gray-100 open:border-charcoal transition-colors">
+                    <summary class="flex items-center justify-between p-6 cursor-pointer font-bold text-lg select-none">
+                        <span>Do you deliver outside the city?</span>
+                        <span class="transition-transform duration-300 group-open:rotate-180">
+                            <i data-lucide="chevron-down"></i>
+                        </span>
+                    </summary>
+                    <div class="px-6 pb-6 text-gray-600 leading-relaxed">
+                        Currently, we only deliver within Jakarta & Tangerang area using instant courier to ensure the cake arrives in perfect shape. Stay tuned for wider delivery!
+                    </div>
+                </details>
+
+                <!-- FAQ 3 -->
+                <details class="group bg-white rounded-2xl border border-gray-100 open:border-charcoal transition-colors">
+                    <summary class="flex items-center justify-between p-6 cursor-pointer font-bold text-lg select-none">
+                        <span>Are they halal?</span>
+                        <span class="transition-transform duration-300 group-open:rotate-180">
+                            <i data-lucide="chevron-down"></i>
+                        </span>
+                    </summary>
+                    <div class="px-6 pb-6 text-gray-600 leading-relaxed">
+                        Yes! We use 100% Halal ingredients. No rum, no alcohol, and no gelatin derived from non-halal sources.
+                    </div>
+                </details>
+
+                 <!-- FAQ 4 -->
+                 <details class="group bg-white rounded-2xl border border-gray-100 open:border-charcoal transition-colors">
+                    <summary class="flex items-center justify-between p-6 cursor-pointer font-bold text-lg select-none">
+                        <span>How do I pay?</span>
+                        <span class="transition-transform duration-300 group-open:rotate-180">
+                            <i data-lucide="chevron-down"></i>
+                        </span>
+                    </summary>
+                    <div class="px-6 pb-6 text-gray-600 leading-relaxed">
+                        After you checkout, we will direct you to WhatsApp to confirm your order. You can pay via Bank Transfer (BCA/Mandiri) or QRIS.
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+
     <!-- Footer -->
     <footer class="bg-charcoal text-cream pt-20 pb-10 px-6">
         <div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-12 border-b border-white/10 pb-12">
             <div class="md:col-span-2">
                 <h3 class="font-display text-3xl font-bold mb-4 flex items-center gap-2">
-                    <!-- Icon Outline Style (Reverted to Black Stroke as requested) -->
                     <svg class="w-8 h-8" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
                         <g stroke="#1A1A1A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M10 80 L 90 80 L 90 90 L 10 90 Z" fill="#D6C098" />
@@ -416,16 +449,16 @@
                 <ul class="space-y-2 text-gray-400">
                     <li><a href="#cakes" class="hover:text-white transition-colors">Cakes</a></li>
                     <li><a href="#about" class="hover:text-white transition-colors">Our Story</a></li>
-                    <li><a href="#about" class="hover:text-white transition-colors">FAQ</a></li>
+                    <li><a href="#faq" class="hover:text-white transition-colors">FAQ</a></li>
                 </ul>
             </div>
             <div>
                 <h4 class="font-bold mb-4">Stay in the loop</h4>
                 <p class="text-gray-400 text-sm mb-4">Get 10% off your first order.</p>
-                <div class="flex">
-                    <input type="email" placeholder="Email address" class="bg-white/10 border-none rounded-l-lg px-4 py-2 w-full focus:ring-1 focus:ring-accent text-sm focus:outline-none text-white">
-                    <button onclick="alert('Subscribed! Check your email.')" class="bg-accent text-white px-4 rounded-r-lg font-bold hover:bg-white hover:text-charcoal transition-colors">OK</button>
-                </div>
+                <form onsubmit="handleSubscribe(event)" class="flex">
+                    <input type="email" id="newsletter-email" placeholder="Email address" required class="bg-white/10 border-none rounded-l-lg px-4 py-2 w-full focus:ring-1 focus:ring-accent text-sm focus:outline-none text-white placeholder-gray-500">
+                    <button type="submit" class="bg-accent text-white px-4 rounded-r-lg font-bold hover:bg-white hover:text-charcoal transition-colors">OK</button>
+                </form>
             </div>
         </div>
         <div class="max-w-7xl mx-auto pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-gray-500">
@@ -438,35 +471,61 @@
         </div>
     </footer>
 
-    <!-- Toast Notification -->
-    <div id="toast" class="fixed bottom-6 left-1/2 transform -translate-x-1/2 bg-charcoal text-white px-6 py-3 rounded-full shadow-xl flex items-center space-x-3 transition-all duration-300 translate-y-24 opacity-0 z-[70]">
-        <i data-lucide="check-circle" class="text-matcha w-5 h-5"></i>
-        <span class="text-sm font-medium"><span id="toast-message">Item</span> added to bag!</span>
+    <!-- Toast Notification (Generic) -->
+    <div id="toast" class="fixed bottom-6 left-1/2 transform -translate-x-1/2 bg-charcoal text-white px-6 py-3 rounded-full shadow-xl flex items-center space-x-3 transition-all duration-300 translate-y-24 opacity-0 z-[70] min-w-[300px] justify-center">
+        <i id="toast-icon" data-lucide="check-circle" class="text-matcha w-5 h-5"></i>
+        <span class="text-sm font-medium" id="toast-message">Notification</span>
     </div>
 
-    <!-- Checkout Modal with Form -->
+    <!-- Checkout Modal with Creative Form -->
     <div id="checkout-modal" class="fixed inset-0 bg-black/50 z-[80] hidden flex items-center justify-center backdrop-blur-sm p-4">
-        <div class="bg-cream rounded-[2rem] p-8 max-w-sm w-full shadow-2xl transform transition-all scale-95 opacity-0 relative" id="checkout-modal-content">
+        <div class="bg-cream rounded-[2rem] p-8 max-w-sm w-full shadow-2xl transform transition-all scale-95 opacity-0 relative overflow-y-auto max-h-[90vh]" id="checkout-modal-content">
              <button onclick="closeCheckoutModal()" class="absolute top-4 right-4 text-gray-500 hover:text-charcoal">
                 <i data-lucide="x" class="w-6 h-6"></i>
             </button>
-            <h2 class="font-display text-2xl font-bold mb-2">Finalize Order</h2>
-            <p class="text-gray-600 mb-6 text-sm">We'll direct you to WhatsApp to complete your payment and delivery.</p>
+            <h2 class="font-display text-2xl font-bold mb-2">Almost Yours! 🍰</h2>
+            <p class="text-gray-600 mb-6 text-sm">Fill in the details to finalize your treat.</p>
             
             <form onsubmit="submitOrder(event)" class="space-y-4">
+                <!-- Name -->
                 <div>
-                    <label class="block text-sm font-bold text-charcoal mb-1">Your Name</label>
-                    <input type="text" id="cust-name" required placeholder="e.g. Budi" class="w-full bg-white border border-gray-200 rounded-lg px-4 py-2 focus:ring-2 focus:ring-accent focus:outline-none">
+                    <label class="block text-xs font-bold text-charcoal mb-1 uppercase tracking-wider">Who's this for?</label>
+                    <input type="text" id="cust-name" required placeholder="Name (e.g. Budi)" class="w-full bg-white border border-gray-200 rounded-lg px-4 py-3 focus:ring-2 focus:ring-accent focus:outline-none placeholder-gray-400">
                 </div>
+
+                <!-- Occasion (New Creative Field) -->
                 <div>
-                    <label class="block text-sm font-bold text-charcoal mb-1">Notes (Optional)</label>
-                    <textarea id="cust-notes" rows="2" placeholder="e.g. Extra candles, birthday message" class="w-full bg-white border border-gray-200 rounded-lg px-4 py-2 focus:ring-2 focus:ring-accent focus:outline-none"></textarea>
+                    <label class="block text-xs font-bold text-charcoal mb-1 uppercase tracking-wider">The Occasion</label>
+                    <div class="relative">
+                        <select id="cust-occasion" class="w-full bg-white border border-gray-200 rounded-lg px-4 py-3 appearance-none focus:ring-2 focus:ring-accent focus:outline-none cursor-pointer">
+                            <option value="Just craving">🤤 Just craving something sweet</option>
+                            <option value="Birthday">🎂 It's a Birthday!</option>
+                            <option value="Gift">🎁 Sending a Gift</option>
+                            <option value="Special Date">💖 Date Night / Anniversary</option>
+                            <option value="Office Party">💼 Office Party</option>
+                        </select>
+                        <i data-lucide="chevron-down" class="absolute right-4 top-3.5 w-4 h-4 text-gray-400 pointer-events-none"></i>
+                    </div>
                 </div>
+
+                <!-- Discount Code (New Creative Field) -->
+                <div>
+                    <label class="block text-xs font-bold text-charcoal mb-1 uppercase tracking-wider">Got a Secret Code?</label>
+                    <input type="text" id="cust-code" placeholder="Enter promo code" class="w-full bg-white border border-gray-200 border-dashed rounded-lg px-4 py-3 focus:ring-2 focus:ring-accent focus:outline-none placeholder-gray-400 uppercase">
+                </div>
+
+                <!-- Notes -->
+                <div>
+                    <label class="block text-xs font-bold text-charcoal mb-1 uppercase tracking-wider">Extra Notes</label>
+                    <textarea id="cust-notes" rows="2" placeholder="Candles, greeting card message, etc." class="w-full bg-white border border-gray-200 rounded-lg px-4 py-3 focus:ring-2 focus:ring-accent focus:outline-none placeholder-gray-400"></textarea>
+                </div>
+
                 <div class="pt-2">
-                     <button type="submit" class="w-full bg-green-600 text-white py-3 rounded-xl font-bold hover:bg-green-700 transition-colors flex justify-center items-center gap-2">
+                     <button type="submit" class="w-full bg-[#25D366] hover:bg-[#128C7E] text-white py-3 rounded-xl font-bold transition-colors flex justify-center items-center gap-2 shadow-lg shadow-green-200">
                         <span>Send to WhatsApp</span>
                         <i data-lucide="message-circle" class="w-5 h-5"></i>
                     </button>
+                    <p class="text-[10px] text-center text-gray-400 mt-2">You'll be redirected to chat with our admin.</p>
                 </div>
             </form>
         </div>
@@ -487,8 +546,12 @@
         const emptyCartMsg = document.getElementById('empty-cart-msg');
         const cartTotalEl = document.getElementById('cart-total');
         const checkoutBtn = document.getElementById('checkout-btn');
+        
+        // Toast Elements
         const toast = document.getElementById('toast');
         const toastMsg = document.getElementById('toast-message');
+        const toastIcon = document.getElementById('toast-icon');
+
         const mobileMenu = document.getElementById('mobile-menu');
         
         const checkoutModal = document.getElementById('checkout-modal');
@@ -528,13 +591,11 @@
         // --- Cart Logic ---
 
         function addToCart(productId, name, image) {
-            // Get selected variant
             const selectEl = document.getElementById('variant-' + productId);
             const value = selectEl.value;
             const [variantName, priceString] = value.split('|');
             const price = parseInt(priceString);
 
-            // Add item with specific variant to cart
             cart.push({ 
                 name: name, 
                 variant: variantName, 
@@ -544,7 +605,9 @@
 
             renderCartItems();
             updateBadge();
-            showToast(`${name} (${variantName})`);
+            
+            // Show item added toast
+            showNotification(`<b>${name}</b> added!`, 'check');
         }
 
         function removeFromCart(index) {
@@ -598,12 +661,30 @@
             }
         }
 
-        function showToast(itemName) {
-            toastMsg.innerText = itemName;
+        // Generic Toast/Notification Function
+        function showNotification(htmlMessage, iconName = 'check-circle') {
+            toastMsg.innerHTML = htmlMessage;
+            
+            // Update Icon
+            // Reset icon
+            toastIcon.setAttribute('data-lucide', iconName === 'mail' ? 'mail' : 'check-circle');
+            lucide.createIcons();
+
             toast.classList.remove('translate-y-24', 'opacity-0');
             setTimeout(() => {
                 toast.classList.add('translate-y-24', 'opacity-0');
             }, 3000);
+        }
+
+        // --- Subscription Logic ---
+        function handleSubscribe(e) {
+            e.preventDefault();
+            const emailInput = document.getElementById('newsletter-email');
+            if(emailInput.value) {
+                // Use Toast instead of alert
+                showNotification("Code sent to <b>inbox</b>! 💌", "mail");
+                emailInput.value = '';
+            }
         }
 
         // --- Checkout Flow ---
@@ -630,10 +711,10 @@
             
             const name = document.getElementById('cust-name').value;
             const notes = document.getElementById('cust-notes').value;
+            const occasion = document.getElementById('cust-occasion').value; // New Field
+            const code = document.getElementById('cust-code').value; // New Field
             
             // 1. Compile Item List
-            // We group items to make it neater, but now considering variants
-            // Key format: "Item Name - Variant"
             const itemCounts = {};
             let totalPrice = 0;
             
@@ -643,22 +724,23 @@
                 totalPrice += item.price;
             });
             
-            let message = `Hi Soft Peaks! 👋\nI'd like to place an order.\n\n`;
+            let message = `Hi Soft Peaks! 👋\nI'd like to make an order.\n\n`;
             message += `👤 *Name:* ${name}\n`;
+            message += `🎉 *Occasion:* ${occasion}\n`; // Added Occasion
+            if (code) message += `🎟️ *Code:* ${code}\n`; // Added Code
             message += `📝 *Notes:* ${notes || '-'}\n\n`;
-            message += `🛒 *Order Details:*\n`;
             
+            message += `🛒 *Order Details:*\n`;
             for (const [itemKey, count] of Object.entries(itemCounts)) {
                 message += `• ${count}x ${itemKey}\n`;
             }
             
             message += `\n💰 *Total Estimate:* ${formatRupiah(totalPrice)}\n`;
             message += `\n--------------------------------\n`;
-            message += `Please confirm my order. Thank you! ✨`;
+            message += `Can you confirm availability? Thank you! ✨`;
 
             // 2. Open WhatsApp
-            // Ganti nomor ini dengan nomor WhatsApp bisnis kamu (Format: 628...)
-            const phoneNumber = "628123456789"; // Nomor dummy/gimmick
+            const phoneNumber = "628123456789"; // Ganti nomor ini
             const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
             
             window.open(url, '_blank');
